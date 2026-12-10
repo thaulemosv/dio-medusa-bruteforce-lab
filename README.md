@@ -22,4 +22,46 @@
   - `-U`: indica o arquivo com a lista de usuários.
   - `-P`: indica o arquivo com a lista de senhas.
   - `-M`: define o módulo/serviço que será atacado (aqui, `ftp`).
-  - `-t 6`: para usar 6 threads simultâneos, deixando o ataque mais rápido 
+  - `-t 6`: para usar 6 threads simultâneos, deixando o ataque mais rápido
+ ## Cenário 2: Testes de Autenticação Web com Medusa e DVWA
+
+Realizar testes de autenticação em uma aplicação web vulnerável (DVWA), utilizando o Medusa para compreender o funcionamento de tentativas automatizadas de login e identificar possíveis limitações da ferramenta.
+
+### Ambiente utilizado
+
+- **Kali Linux:** máquina utilizada para executar os testes.
+- **DVWA (Damn Vulnerable Web Application):** aplicação web vulnerável utilizada como ambiente de laboratório.
+- **Medusa:** ferramenta utilizada nos testes de autenticação.
+
+### Preparação do ambiente
+
+1. Acessar o DVWA utilizando as credenciais padrão do laboratório:
+   - Usuário: `admin`
+   - Senha: `password`
+2. Acessar as configurações do DVWA.
+3. Alterar o nível de segurança para **Low**.
+4. Acessar a funcionalidade **Brute Force**.
+
+### Teste inicial com o módulo HTTP do Medusa
+
+Foi realizado um teste inicial utilizando o módulo HTTP do Medusa diretamente na página `login.php` do DVWA.
+
+Durante a execução, foi identificado o seguinte retorno:
+
+`error code 302`
+
+### Análise do resultado
+
+O código HTTP 302 indica um redirecionamento. Durante o processo de autenticação, o DVWA utiliza esse mecanismo para direcionar o navegador conforme o resultado da solicitação.
+
+O comportamento observado evidenciou uma limitação na interpretação da resposta HTTP pelo módulo utilizado do Medusa.
+
+Esse resultado reforça a importância de analisar os códigos de resposta HTTP e compreender o funcionamento da aplicação antes de interpretar os resultados de um teste.
+
+### Aprendizados
+
+- Compreensão do funcionamento de autenticação em aplicações web.
+- Identificação do código HTTP 302 (Found), relacionado a redirecionamentos.
+- Reconhecimento de limitações práticas de ferramentas de segurança.
+- Importância da análise dos resultados para evitar falsos positivos.
+
