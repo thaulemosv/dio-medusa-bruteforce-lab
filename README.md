@@ -38,7 +38,7 @@ Realizar testes de autenticação em uma aplicação web vulnerável (DVWA), uti
 1. Acessar o DVWA utilizando as credenciais padrão do laboratório:
    - Usuário: `admin`
    - Senha: `password`
-   - 
+  
 ### Teste inicial com o módulo HTTP do Medusa
 
 Foi realizado um teste inicial utilizando o módulo HTTP do Medusa diretamente na página `login.php` do DVWA.
