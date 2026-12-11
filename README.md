@@ -23,16 +23,7 @@
   - `-P`: indica o arquivo com a lista de senhas.
   - `-M`: define o módulo/serviço que será atacado (aqui, `ftp`).
   - `-t 6`: para usar 6 threads simultâneos, deixando o ataque mais rápido
- 
-  - ### Etapa 1 — Reconhecimento e ataque de força bruta no FTP
 
-![Endereço IP da máquina alvo Metasploitable](images/01-ip-metasploitable.png)
-![Teste de conectividade com ping a partir do Kali Linux](images/02-conectividade-ping.png)
-![Varredura de portas e serviços com Nmap](images/03-nmap-portas-abertas.png)
-![Tentativa inicial de login FTP sem sucesso](images/04-nmap-teste-ftp-falha.png)
-![Execução do Medusa contra o serviço FTP](images/05-medusa-execucao-ftp.png)
-![Credencial válida encontrada pelo Medusa no FTP](images/06-medusa-credencial-ftp.png)
-![Acesso FTP autenticado com sucesso após a descoberta da credencial](images/07-acesso-ftp-sucesso.png)
 
 ## Cenário 2: Testes de Autenticação Web com Medusa e DVWA
 
