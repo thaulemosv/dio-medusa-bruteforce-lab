@@ -87,4 +87,36 @@ Esse resultado reforça a importância de analisar os códigos de resposta HTTP 
 - `/palavra`: procura uma palavra específica no arquivo.
 - `q`: encerra a visualização.
 
+### Criação das listas de usuários e senhas
+
+- `echo -e "user\nmsfadmin\nservice" > smb_users.txt`
+  Cria um arquivo de texto contendo uma lista de usuários para utilização nos testes de autenticação:
+- `echo`: comando utilizado para exibir ou gravar textos.
+- `-e`: permite interpretar caracteres especiais, como `\n`.
+- `\n`: representa uma quebra de linha, colocando cada usuário em uma linha separada.
+- `>`: redireciona o conteúdo para um arquivo, criando-o ou sobrescrevendo seu conteúdo.
+- `smb_users.txt`: nome do arquivo que armazenará a lista de usuários.
+
+
+
+                                                                     
+
+- `echo -e "password\n123456\nWelcome123\nmsfadmin" > senhas_spray.txt`
+  Cria um arquivo de texto contendo uma lista de senhas para utilização nos testes:
+- `echo`: comando utilizado para exibir ou gravar textos.
+- `-e`: permite interpretar caracteres especiais.
+- `\n`: separa cada senha em uma linha diferente.
+- `>`: redireciona o conteúdo para um arquivo, criando-o ou sobrescrevendo seu conteúdo.
+- `senhas_spray.txt`: nome do arquivo que armazenará a lista de senhas.
+
+### Realização dos testes de autenticação SMB
+
+- `medusa -h 192.168.56.102 -U smb_users.txt -P senhas_spray.txt -M smbnt -t 2 -T 50`
+  Executa testes automatizados de autenticação no serviço SMB da máquina-alvo, utilizando as listas de usuários e senhas criadas anteriormente:
+- `medusa`: ferramenta utilizada para realizar testes automatizados de autenticação.
+- `-h`: define o endereço IP da máquina-alvo.
+- `-U`: indica o arquivo que contém a lista de usuários.
+- `-P`: indica o arquivo que contém a lista de senhas.
+- `-M`: define o módulo/serviço utilizado no teste (neste caso, `smbnt`).
+- `-t 2`: configura até 2 threads simultâneas por host.
 
