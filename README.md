@@ -120,3 +120,22 @@ Esse resultado reforça a importância de analisar os códigos de resposta HTTP 
 - `-M`: define o módulo/serviço utilizado no teste (neste caso, `smbnt`).
 - `-t 2`: configura até 2 threads simultâneas por host.
 
+### Validação das credenciais encontradas
+
+Após executar o comando anterior, foi identificada uma possível correspondência de autenticação utilizando o usuário `msfadmin` e a senha `msfadmin`.
+
+Para verificar se as credenciais são válidas, foi utilizado o seguinte comando:
+
+- `smbclient -L //192.168.56.102 -U msfadmin`
+  Consulta os compartilhamentos SMB disponíveis na máquina-alvo, utilizando o usuário identificado durante os testes:
+- `smbclient`: ferramenta utilizada para acessar e interagir com serviços SMB.
+- `-L`: solicita a listagem dos compartilhamentos disponíveis no servidor.
+- `//192.168.56.102`: define o endereço IP da máquina-alvo e indica o servidor SMB.
+- `-U`: especifica o usuário que será utilizado na autenticação.
+- `msfadmin`: nome do usuário utilizado para realizar o teste de autenticação.
+
+Após executar o comando, o sistema solicita a senha do usuário. Foi informada a senha `msfadmin` e pressionada a tecla Enter para concluir a autenticação.
+
+A resposta do servidor permite verificar se as credenciais foram aceitas e se o acesso à listagem dos compartilhamentos SMB foi autorizado.
+
+**Resultado:** a autenticação foi validada no ambiente de laboratório.
