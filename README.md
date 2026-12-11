@@ -23,7 +23,8 @@
   - `-P`: indica o arquivo com a lista de senhas.
   - `-M`: define o módulo/serviço que será atacado (aqui, `ftp`).
   - `-t 6`: para usar 6 threads simultâneos, deixando o ataque mais rápido
- ## Cenário 2: Testes de Autenticação Web com Medusa e DVWA
+
+## Cenário 2: Testes de Autenticação Web com Medusa e DVWA
 
 Realizar testes de autenticação em uma aplicação web vulnerável (DVWA), utilizando o Medusa para compreender o funcionamento de tentativas automatizadas de login e identificar possíveis limitações da ferramenta.
 
@@ -61,4 +62,29 @@ Esse resultado reforça a importância de analisar os códigos de resposta HTTP 
 - Identificação do código HTTP 302 (Found), relacionado a redirecionamentos.
 - Reconhecimento de limitações práticas de ferramentas de segurança.
 - Importância da análise dos resultados para evitar falsos positivos.
+
+## Cenário 3: Enumeração SMB
+
+### Enumeração SMB
+
+- `enum4linux -a 192.168.56.102 | tee enum4_output.txt`
+  Executa uma enumeração de informações do serviço SMB na máquina-alvo e salva os resultados em um arquivo de texto:
+- `enum4linux`: ferramenta utilizada para coletar informações de sistemas que utilizam o protocolo SMB.
+- `-a`: executa um conjunto amplo de verificações de enumeração.
+- `192.168.56.102`: define o endereço IP da máquina-alvo.
+- `|`: encaminha a saída do primeiro comando para o próximo.
+- `tee`: exibe os resultados no terminal e também os grava em um arquivo.
+- `enum4_output.txt`: nome do arquivo onde os resultados serão armazenados.
+
+### Visualização dos resultados
+
+- `less enum4_output.txt`
+  Abre o arquivo gerado para visualizar as informações coletadas durante a enumeração:
+- `less`: comando utilizado para visualizar arquivos de texto diretamente no terminal.
+- `enum4_output.txt`: indica o arquivo que será aberto.
+- `Espaço`: avança uma página.
+- `b`: retorna uma página.
+- `/palavra`: procura uma palavra específica no arquivo.
+- `q`: encerra a visualização.
+
 
